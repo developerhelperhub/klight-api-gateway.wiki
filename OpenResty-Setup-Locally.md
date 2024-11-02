@@ -27,6 +27,7 @@ Execute the following command to install the Luarocks 3.9.2 version and configur
 Install Lua package manager luarocks 3.9.2 and configure with lua 5.1
 ```shell
 curl https://luarocks.github.io/luarocks/releases/luarocks-3.9.2.tar.gz -O luarocks-3.9.2.tar.gz
+tar -xvf luarocks-3.9.2.tar.gz
 cd luarocks-3.9.2
 ./configure --lua-version=5.1 --with-lua-include=/usr/local/Cellar/lua@5.1/5.1.5_8/include/lua5.1
 make build 
@@ -48,6 +49,23 @@ Note: if we have below error related `geoip`, please install this `brew install 
 ```shell
 ./configure: error: the GeoIP module requires the GeoIP library.
 You can either do not enable the module or install the library.
+```
+
+**Enabled debug mode**
+When using Homebrew to install OpenResty, the --with-debug option is not available by default. Homebrew does not allow you to pass custom options like --with-debug directly during installation. However, you can achieve this by building OpenResty from source using Homebrew with a custom formula. Here’s how you can do it:
+```shell
+brew edit openresty/brew/openresty.rb
+```
+Add below argument
+```shell
+args = %W[
+  --with-debug
+]
+```
+Install the open resty from source file
+```shell
+brew uninstall openresty/brew/openresty
+brew install --build-from-source openresty/brew/openresty
 ```
 
 **Verify the Install Information**

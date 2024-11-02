@@ -1,7 +1,57 @@
 Following the software and package need to install for running the Klight API Gateway
 
+### Update the brew 
+```shell
+brew update
+```
+
 ### Install the YAML dependencies
 ```shell
 brew install libyaml
 luarocks install lyaml
+luarocks show lyaml
+```
+
+### Install Open SSL 1.1
+Open SSL 1.1 is required following package luacrypto, lua-resty-http
+```shell
+brew fetch openssl@1.1
+brew install "$(brew --cache openssl@1.1)"
+
+#Check loction
+echo $(brew --prefix openssl@1.1)
+```
+#### Configure the openssl environment varialble
+```shell
+export PATH="/usr/local/opt/openssl@1.1/bin:$PATH"
+export LDFLAGS="-L/usr/local/opt/openssl@1.1/lib"
+export CPPFLAGS="-I/usr/local/opt/openssl@1.1/include"
+```
+#### Check version
+```shell
+openssl version
+
+luarocks install openssl OPENSSL_DIR=/usr/local/opt/openssl@1.1
+```
+
+### Install Mongo dependencies
+```shell
+#Install MongoDB C Driver:
+brew tap mongodb/brew
+brew install mongo-c-driver
+
+luarocks install lua-mongo
+luarocks install bcrypt
+
+luarocks show bcrypt
+```
+
+### Install HTTP dependencies
+```shell
+luarocks install lua-resty-http
+```
+
+### Install luaposix dependencies
+```shell
+luarocks install luaposix
 ```
