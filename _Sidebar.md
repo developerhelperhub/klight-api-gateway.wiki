@@ -2,9 +2,19 @@
 * Setup
   * [[OpenResty Setup Locally]]
   * [[OpenResty Dependencies]]
-  * [[OpenResty Run Server]]
   * [[MongoDB Setup Locally]]
-  * [[OpenResty Uninstall Locally]]
-  * [[OpenResty Uninstall Dependencies]]
+  * [[Keyloack Setup Locally]]
 * Mongo DB
   * [[MongoDB Schema]]
+* Keloack
+  * [[Keyloack Relam Configuration]]
+  * [[Keyloack Introspection Flow Configuration]]
+  * [[Keyloack Relam Configuration]]
+* Start Server
+  * [[OpenResty Run Server]]
+* Uninstall 
+  * [[OpenResty Uninstall Locally]]
+  * [[OpenResty Uninstall Dependencies]]
+
+
+  

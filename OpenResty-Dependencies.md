@@ -51,6 +51,12 @@ luarocks show bcrypt
 luarocks install lua-resty-http
 ```
 
+### Install openidc dependencies
+```shell
+luarocks install lua-resty-openidc
+```
+
+
 ### Install luaposix dependencies
 ```shell
 luarocks install luaposix
