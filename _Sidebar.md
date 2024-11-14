@@ -9,7 +9,7 @@
 * Keloack
   * [[Keyloack Relam Configuration]]
   * [[Keyloack Introspection Flow Configuration]]
-  * [[Keyloack Relam Configuration]]
+  * [[Keyloack Authorise_Code Flow Configuration]]
 * Start Server
   * [[OpenResty Run Server]]
 * Uninstall 

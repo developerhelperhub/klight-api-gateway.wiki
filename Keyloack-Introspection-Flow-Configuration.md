@@ -70,3 +70,60 @@ Example of out
     "scope":"openid profile email"
 }
 ```
+
+#### OpenID configuration API Gateway
+Following configuration need to add in the `config.yaml` file
+```yaml
+openid:
+  discovery_url: "http://127.0.0.1:8084/realms/klight-api-gateway/.well-known/openid-configuration"
+  client_id: klight-api-gateway-openid-connect
+  client_secret: TYxTbrLzFagelYymONmgmSVfueiJnckT
+  flow_type: introspection
+  introspection_endpoint: "http://127.0.0.1:8084/realms/klight-api-gateway/protocol/openid-connect/token/introspect"
+```
+**Note:** We can client credentials in the secure YAML file `config-secuirty.yaml`, in that case, we can avoid credentials information from `config.yaml` file
+```yaml
+openid:
+  client_id: klight-api-gateway-openid-connect
+  client_secret: TYxTbrLzFagelYymONmgmSVfueiJnckT
+```
+
+#### Test Introspection Flow
+Execute the following comand to generate the token based on above configuration
+```shell
+curl --location 'http://127.0.0.1:8084/realms/klight-api-gateway/protocol/openid-connect/token' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'grant_type=password' \
+--data-urlencode 'client_id=klight-api-gateway-openid-connect' \
+--data-urlencode 'client_secret=TYxTbrLzFagelYymONmgmSVfueiJnckT' \
+--data-urlencode 'scope=openid' \
+--data-urlencode 'username=my-user' \
+--data-urlencode 'password=test'
+```
+Response 
+```json
+{
+    "access_token":"eyJhbGciOiJSUzI1NiIsI",
+    "expires_in":300,
+    "refresh_expires_in":1800,
+    "refresh_token":"eyJhbGciOiJIUzUxMiIsIn",
+    "token_type":"Bearer",
+    "id_token":"eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldA",
+    "not-before-policy":0,
+    "session_state":"aefd900e-924f-41fb-839c-27477dba66bf",
+    "scope":"openid profile email"
+}
+```
+
+Execute the following command of endpoint of API Gateway
+```shell
+curl --location 'http://localhost:8080/item-service/items' \
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lk' \
+--header 'Cookie: session=AQAA3i2F8rdRN242agZWLFrq9ROpvsLNxR'
+```
+Response 
+```json
+{"items":[{"id":"100001","name":"Item 1"},{"id":"100002","name":"Item 2"}]}
+```
+
+Note: We have build the postman collection for testing this flow
