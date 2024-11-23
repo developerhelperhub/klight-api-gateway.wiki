@@ -54,6 +54,11 @@ luarocks install lua-resty-http
 ### Install openidc dependencies
 ```shell
 luarocks install lua-resty-openidc
+luarocks install lua-resty-session
+luarocks install lua-resty-cookie
+luarocks install lua-resty-string
+luarocks install lua-resty-jwt
+luarocks install lua-cjson
 ```
 
 
@@ -64,6 +69,7 @@ luarocks install luaposix
 
 ### Install session dependencies
 ```shell
-luarocks install lua-resty-session
+
 luarocks install lua-resty-redis
+
 ```

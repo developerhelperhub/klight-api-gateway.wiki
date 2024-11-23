@@ -15,6 +15,8 @@
   * [[Keyloack Relam Configuration]]
   * [[Keyloack Introspection Flow Configuration]]
   * [[Keyloack Authorise_Code Flow Configuration]]
+* Start Server
+  * [[OpenResty Run Server]]
 * Uninstall 
   * [[OpenResty Uninstall Locally]]
   * [[OpenResty Uninstall Dependencies]]

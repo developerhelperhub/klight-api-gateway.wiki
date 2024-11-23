@@ -80,3 +80,23 @@ Keycloak redirect "/callback" API in the API gateway once successfully authentic
 {"items":[{"id":"100001","name":"Item 1"},{"id":"100002","name":"Item 2"}]}
 ```
 
+#### Retrieve the JWKS:
+Use the jwks_uri to get the public keys:
+```shell
+curl -s http://127.0.0.1:8084/realms/klight-api-gateway/protocol/openid-connect/certs
+```
+example
+```json
+{
+    "keys": [
+        {
+            "kid": "abc123",
+            "kty": "RSA",
+            "alg": "RS256",
+            "use": "sig",
+            "n": "base64url-encoded-modulus",
+            "e": "AQAB"
+        }
+    ]
+}
+```
