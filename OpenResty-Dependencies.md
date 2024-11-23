@@ -61,3 +61,9 @@ luarocks install lua-resty-openidc
 ```shell
 luarocks install luaposix
 ```
+
+### Install session dependencies
+```shell
+luarocks install lua-resty-session
+luarocks install lua-resty-redis
+```

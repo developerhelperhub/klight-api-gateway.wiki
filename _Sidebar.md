@@ -4,14 +4,17 @@
   * [[OpenResty Dependencies]]
   * [[MongoDB Setup Locally]]
   * [[Keyloack Setup Locally]]
+  * [[Redis Setup Locally]]
 * Mongo DB
   * [[MongoDB Schema]]
+* Start Server
+  * [[OpenResty Run Server]]
+* Redis
+  * [[Redis Cli Command]]
 * Keloack
   * [[Keyloack Relam Configuration]]
   * [[Keyloack Introspection Flow Configuration]]
-  * [[Keyloack Relam Configuration]]
-* Start Server
-  * [[OpenResty Run Server]]
+  * [[Keyloack Authorise_Code Flow Configuration]]
 * Uninstall 
   * [[OpenResty Uninstall Locally]]
   * [[OpenResty Uninstall Dependencies]]
