@@ -17,8 +17,8 @@ Create client is `klight-api-gateway-openid-connect-authorize-code` this is supp
   * Select only "Standard Fkiw grants" flow, This option helps to more secure when we have public access client instead of introspection flow
   * Click "Next" button
 * Configure the following "Login settings"
-  * Enter the "Web origins" is "http://localhost:8080"
-  * Enter the "Valid redirect URIs" is "http://localhost:8080/oauth2/callback"
+  * Enter the "Web origins" is "https://localhost"
+  * Enter the "Valid redirect URIs" is "https://localhost/oauth2/callback"
 * Click "Save" button
 * Select "Credentials" tab once created the client
   * Select the "Client Authenticator" is "Client Id and Secret"
@@ -52,7 +52,7 @@ openid:
   client_id: klight-api-gateway-openid-connect-authorize-code
   client_secret: iO2tmN0XvGfG7RpbANewVB78ZTZMPylP
   flow_type: authorization_code
-  ssl_verify: "no"
+  ssl_verify: "yes"
   session_secret: "jjjjOjjl*nnnPPPPP767"
   token_validation: 
     type: introspection
@@ -62,7 +62,7 @@ openid:
     validate_scope: true
     scope: "openid email profile"
     redirect_uri: "/oauth2/callback"
-    redirect_uri_scheme: http
+    redirect_uri_scheme: https
 ```
 **Note:** We can client credentials in the secure YAML file `config-secuirty.yaml`, in that case, we can avoid credentials information from `config.yaml` file
 ```yaml
