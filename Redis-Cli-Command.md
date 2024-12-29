@@ -16,6 +16,16 @@ localhost:6379> KEYS *
 3) "openid_authorisation_code::session:WCWX65nOZ5JaPeZ741qNG5Uj2J_2-LHar2FMBC5aJOk"
 ```
 
+#### Get key value
+```shell
+GET openid_authorisation_code::session:WCWX65nOZ5JaPeZ741qNG5Uj2J_2-LHar2FMBC5aJOk
+```
+
+#### Get key type
+```shell
+TYPE openid_authorisation_code::session:WCWX65nOZ5JaPeZ741qNG5Uj2J_2-LHar2FMBC5aJOk
+```
+
 #### Delete key
 ```shell
  DEL key openid_authorisation_code::session:R_QcQEZw7fws2eWPADkwW6r7MovJ-1x3KyuLjTNchDc

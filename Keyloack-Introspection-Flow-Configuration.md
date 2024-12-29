@@ -76,16 +76,21 @@ Following configuration need to add in the `config.yaml` file
 ```yaml
 openid:
   discovery_url: "http://127.0.0.1:8084/realms/klight-api-gateway/.well-known/openid-configuration"
-  client_id: klight-api-gateway-openid-connect
-  client_secret: TYxTbrLzFagelYymONmgmSVfueiJnckT
-  flow_type: introspection
-  introspection_endpoint: "http://127.0.0.1:8084/realms/klight-api-gateway/protocol/openid-connect/token/introspect"
+  client_id: klight-api-gateway-openid-connect-authorize-code
+  client_secret: iO2tmN0XvGfG7RpbANewVB78ZTZMPylP
+  flow_type: authorization_code
+  ssl_verify: "no"
+  session_secret: "jjjjOjjl*nnnPPPPP767"
+  token_validation: 
+    type: introspection
+    endpoint: http://127.0.0.1:8084/realms/klight-api-gateway/protocol/openid-connect/token/introspect
 ```
 **Note:** We can client credentials in the secure YAML file `config-secuirty.yaml`, in that case, we can avoid credentials information from `config.yaml` file
 ```yaml
 openid:
-  client_id: klight-api-gateway-openid-connect
-  client_secret: TYxTbrLzFagelYymONmgmSVfueiJnckT
+  client_id: klight-api-gateway-openid-connect-authorize-code
+  client_secret: iO2tmN0XvGfG7RpbANewVB78ZTZMPylP
+  session_secret: "jjjjOjjl*nnnPPPPP767"
 ```
 
 #### Test Introspection Flow

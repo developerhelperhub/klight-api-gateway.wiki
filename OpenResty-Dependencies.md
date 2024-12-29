@@ -61,6 +61,10 @@ luarocks install lua-resty-jwt
 luarocks install lua-cjson
 ```
 
+### find the location lua-resty-session
+```shell
+luarocks show lua-resty-session
+```
 
 ### Install luaposix dependencies
 ```shell

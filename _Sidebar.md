@@ -11,6 +11,7 @@
   * [[OpenResty Run Server]]
 * Redis
   * [[Redis Cli Command]]
+  * [[Redis Configuration]]
 * Keloack
   * [[Keyloack Relam Configuration]]
   * [[Keyloack Introspection Flow Configuration]]

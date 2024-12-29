@@ -14,11 +14,11 @@ Create client is `klight-api-gateway-openid-connect-authorize-code` this is supp
 * Configure the following "Capability config"
   * Enable the "Client authentiction" is On
   * Enable the "Authorization" is On
-  * Select only "Direct access grants" flow, This option helps to more secure when we have public access client instead of introspection flow
+  * Select only "Standard Fkiw grants" flow, This option helps to more secure when we have public access client instead of introspection flow
   * Click "Next" button
 * Configure the following "Login settings"
   * Enter the "Web origins" is "http://localhost:8080"
-  * Enter the "Valid redirect URIs" is "http://localhost:8080/klight-api-gateway/auth/callback"
+  * Enter the "Valid redirect URIs" is "http://localhost:8080/oauth2/callback"
 * Click "Save" button
 * Select "Credentials" tab once created the client
   * Select the "Client Authenticator" is "Client Id and Secret"
@@ -52,30 +52,53 @@ openid:
   client_id: klight-api-gateway-openid-connect-authorize-code
   client_secret: iO2tmN0XvGfG7RpbANewVB78ZTZMPylP
   flow_type: authorization_code
-  validate_scope: false
-  scope: "openid email profile"
-  redirect_uri: "/klight-api-gateway/auth/callback"
-  redirect_uri_scheme: http
+  ssl_verify: "no"
+  session_secret: "jjjjOjjl*nnnPPPPP767"
+  token_validation: 
+    type: introspection
+    endpoint: http://127.0.0.1:8084/realms/klight-api-gateway/protocol/openid-connect/token/introspect
+  authentication:
+    flow_type: authorization_code
+    validate_scope: true
+    scope: "openid email profile"
+    redirect_uri: "/oauth2/callback"
+    redirect_uri_scheme: http
 ```
 **Note:** We can client credentials in the secure YAML file `config-secuirty.yaml`, in that case, we can avoid credentials information from `config.yaml` file
 ```yaml
 openid:
   client_id: klight-api-gateway-openid-connect-authorize-code
   client_secret: iO2tmN0XvGfG7RpbANewVB78ZTZMPylP
+  session_secret: "jjjjOjjl*nnnPPPPP767"
 ```
 
-#### Test Authorise Code Flow
+#### Get the token from the Keycloack server
 We are testing the this flow in the browser, this flow redirect to Keycloak site to authenticate the username and password first. 
 Open Brower and enter our API Gateway endpoint. 
 ```shell
-http://localhost:8080/item-service/items
+http://localhost:8080/oauth2/authoirse
 ```
 It will redirect to Keycloak login screen where we have to enter the username and password. Enther username and password which we have created in the user section
 ```shell
 username: "my-user"
 password: "test"
 ```
-Keycloak redirect "/callback" API in the API gateway once successfully authenticated. The API geteway validate the request with session information as part of "/callback" URL and call the our Upstream endpoint. Following response we are able to see in the browser
+Keycloak redirect "/callback" API in the API gateway once successfully authenticated. The API geteway validate the request with session information as part of "/callback" URL and return the token information. Following response we are able to see in the browser
+```json
+{
+  "access_token": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIi",
+  "refresh_token": "eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6I",
+  "id_token": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJP",
+  "access_token_expiration": 1735469972
+}
+```
+
+Execute the following command of endpoint of API Gateway
+```shell
+curl --location 'http://localhost:8080/item-service/items' \
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJP'
+```
+Response 
 ```json
 {"items":[{"id":"100001","name":"Item 1"},{"id":"100002","name":"Item 2"}]}
 ```
