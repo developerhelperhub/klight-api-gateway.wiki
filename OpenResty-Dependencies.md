@@ -73,7 +73,8 @@ luarocks install luaposix
 
 ### Install session dependencies
 ```shell
-
 luarocks install lua-resty-redis
-
 ```
+
+* https://github.com/openresty/lua-resty-redis
+* https://github.com/bungle/lua-resty-session
