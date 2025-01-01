@@ -4,6 +4,7 @@
   * [[OpenResty Dependencies]]
   * [[MongoDB Setup Locally]]
   * [[Keyloack Setup Locally]]
+  * [[OpenResty Setup Docker]]
   * [[Redis Setup Locally]]
 * Mongo DB
   * [[MongoDB Schema]]

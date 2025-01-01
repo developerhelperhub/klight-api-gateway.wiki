@@ -46,7 +46,7 @@ Note: if we are not set the email, first name and last name, while get token, we
 #### Generate the token
 Execute the following comand to generate the token based on above configuration
 ```shell
-curl --location 'http://127.0.0.1:8084/realms/klight-api-gateway/protocol/openid-connect/token' \
+curl --location 'http://127.0.0.1:8080/realms/klight-api-gateway/protocol/openid-connect/token' \
 --header 'Content-Type: application/x-www-form-urlencoded' \
 --data-urlencode 'grant_type=password' \
 --data-urlencode 'client_id=klight-api-gateway-openid-connect' \
@@ -75,7 +75,7 @@ Example of out
 Following configuration need to add in the `config.yaml` file
 ```yaml
 openid:
-  discovery_url: "http://127.0.0.1:8084/realms/klight-api-gateway/.well-known/openid-configuration"
+  discovery_url: "http://127.0.0.1:8080/realms/klight-api-gateway/.well-known/openid-configuration"
   client_id: klight-api-gateway-openid-connect-authorize-code
   client_secret: iO2tmN0XvGfG7RpbANewVB78ZTZMPylP
   flow_type: authorization_code
@@ -83,7 +83,7 @@ openid:
   session_secret: "jjjjOjjl*nnnPPPPP767"
   token_validation: 
     type: introspection
-    endpoint: http://127.0.0.1:8084/realms/klight-api-gateway/protocol/openid-connect/token/introspect
+    endpoint: http://127.0.0.1:8080/realms/klight-api-gateway/protocol/openid-connect/token/introspect
 ```
 **Note:** We can client credentials in the secure YAML file `config-secuirty.yaml`, in that case, we can avoid credentials information from `config.yaml` file
 ```yaml
@@ -96,7 +96,7 @@ openid:
 #### Test Introspection Flow
 Execute the following comand to generate the token based on above configuration
 ```shell
-curl --location 'http://127.0.0.1:8084/realms/klight-api-gateway/protocol/openid-connect/token' \
+curl --location 'http://127.0.0.1:8080/realms/klight-api-gateway/protocol/openid-connect/token' \
 --header 'Content-Type: application/x-www-form-urlencoded' \
 --data-urlencode 'grant_type=password' \
 --data-urlencode 'client_id=klight-api-gateway-openid-connect' \
@@ -122,7 +122,7 @@ Response
 
 Execute the following command of endpoint of API Gateway
 ```shell
-curl --location 'http://localhost:8080/item-service/items' \
+curl --location 'http://localhost:8081/item-service/items' \
 --header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lk' \
 --header 'Cookie: session=AQAA3i2F8rdRN242agZWLFrq9ROpvsLNxR'
 ```

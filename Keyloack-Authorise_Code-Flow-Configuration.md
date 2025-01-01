@@ -14,7 +14,7 @@ Create client is `klight-api-gateway-openid-connect-authorize-code` this is supp
 * Configure the following "Capability config"
   * Enable the "Client authentiction" is On
   * Enable the "Authorization" is On
-  * Select only "Standard Fkiw grants" flow, This option helps to more secure when we have public access client instead of introspection flow
+  * Select only "Standard Flow grants" flow, This option helps to more secure when we have public access client instead of introspection flow
   * Click "Next" button
 * Configure the following "Login settings"
   * Enter the "Web origins" is "https://localhost"
@@ -23,6 +23,11 @@ Create client is `klight-api-gateway-openid-connect-authorize-code` this is supp
 * Select "Credentials" tab once created the client
   * Select the "Client Authenticator" is "Client Id and Secret"
   * Click "Generate" new "Client Secret"
+
+<!-- **Note**: Docker configuration
+* Configure the following "Login settings"
+  * Enter the "Web origins" is "https://localhost"
+  * Enter the "Valid redirect URIs" is "https://localhost/oauth2/callback" -->
 
 #### Create the user
 In this flow, we have to create a new user authenticate the server
@@ -44,11 +49,11 @@ In this flow, we have to create a new user authenticate the server
 
 Note: if we are not set the email, first name and last name, while get token, we will get error "Account is not fully set up [invalid_grant]
 
-#### OpenID configuration API Gateway
-Following configuration need to add in the `config.yaml` file
+#### OpenID configuration API Gateway (For localhost or Docker Compose)
+Following configuration need to add in the `config-local.yaml` file
 ```yaml
 openid:
-  discovery_url: "http://127.0.0.1:8084/realms/klight-api-gateway/.well-known/openid-configuration"
+  discovery_url: "http://127.0.0.1:8080/realms/klight-api-gateway/.well-known/openid-configuration"
   client_id: klight-api-gateway-openid-connect-authorize-code
   client_secret: iO2tmN0XvGfG7RpbANewVB78ZTZMPylP
   flow_type: authorization_code
@@ -56,7 +61,7 @@ openid:
   session_secret: "jjjjOjjl*nnnPPPPP767"
   token_validation: 
     type: introspection
-    endpoint: http://127.0.0.1:8084/realms/klight-api-gateway/protocol/openid-connect/token/introspect
+    endpoint: http://127.0.0.1:8080/realms/klight-api-gateway/protocol/openid-connect/token/introspect
   authentication:
     flow_type: authorization_code
     validate_scope: true
@@ -64,6 +69,10 @@ openid:
     redirect_uri: "/oauth2/callback"
     redirect_uri_scheme: https
 ```
+
+**Note**: Internal keycloak service connection through 8080 port and accessing through 8080 in browser 
+
+
 **Note:** We can client credentials in the secure YAML file `config-secuirty.yaml`, in that case, we can avoid credentials information from `config.yaml` file
 ```yaml
 openid:
@@ -76,7 +85,7 @@ openid:
 We are testing the this flow in the browser, this flow redirect to Keycloak site to authenticate the username and password first. 
 Open Brower and enter our API Gateway endpoint. 
 ```shell
-http://localhost:8080/oauth2/authoirse
+http://localhost:8081/oauth2/authoirse
 ```
 It will redirect to Keycloak login screen where we have to enter the username and password. Enther username and password which we have created in the user section
 ```shell
@@ -95,7 +104,7 @@ Keycloak redirect "/callback" API in the API gateway once successfully authentic
 
 Execute the following command of endpoint of API Gateway
 ```shell
-curl --location 'http://localhost:8080/item-service/items' \
+curl --location 'http://localhost:8081/item-service/items' \
 --header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJP'
 ```
 Response 
@@ -106,7 +115,7 @@ Response
 #### Retrieve the JWKS:
 Use the jwks_uri to get the public keys:
 ```shell
-curl -s http://127.0.0.1:8084/realms/klight-api-gateway/protocol/openid-connect/certs
+curl -s http://127.0.0.1:8080/realms/klight-api-gateway/protocol/openid-connect/certs
 ```
 example
 ```json
