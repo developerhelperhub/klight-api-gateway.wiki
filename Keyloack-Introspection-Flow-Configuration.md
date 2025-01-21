@@ -4,41 +4,42 @@ We have to follow the below configurations for setuping the introspection flow i
 #### Create the client
 Create client is `klight-api-gateway-openid-connect` this is support OpenID connection where API Gateway can connect the Keycloak server through this client
 
-* Click "Client" in the left sidebar menu
-* Click "Create Client" button
-* Configure the following "General Setting"
-  * Select the client type is "OpenID Connect"
-  * Enter the Clent Id: "klight-api-gateway-openid-connect"
-  * Enter the Client name: "Klight API Gateway OpenID Connect"
-  * Click "Next" button
-* Configure the following "Capability config"
-  * Enable the "Client authentiction" is On
-  * Select only "Direct access grants" flow, This option helps to generate the token with "username" and "password" flow, this flow can be used for trusted client such as our application client like Mobile, Backend
-  * Click "Next" button
-* Configure the following "Login settings"
-  * No need to enter any option here for now
-* Click "Save" button
-* Select "Credentials" tab once created the client
-  * Select the "Client Authenticator" is "Client Id and Secret"
-  * Click "Generate" new "Client Secret"
+* Click "Clients" in the left sidebar menu.
+* Click the "Create Client" button.
+* Configure the following "General Settings":
+    * Set the client type to "OpenID Connect"
+    * Enter the Client ID: "klight-api-gateway-openid-connect"
+    * Enter the Client Name: "Klight API Gateway OpenID Connect"
+    * Click the "Next" button.
+* Configure the following "Capability Configuration":
+    * Enable "Client Authentication"
+    * Select only the "Direct access grants" flow. This flow allows generating tokens using the "username" and "password" method, which is ideal for trusted clients such as mobile apps or backend services.
+    * Click the "Next" button.
+* Configure the "Login Settings":
+    * No additional configuration is needed here for now.
+* Click the "Save" button.
+* After the client is created, select the "Credentials" tab.
+    * Set the "Client Authenticator" to "Client ID and Secret."
+    * Click "Generate" to create a new "Client Secret."
 
 #### Create the user
-In this flow, we have to create a new user authenticate the server
-* Click "Users" in the left sidebar menu
-* Click "Create new user" button
-* Enabled the "Email verfied" is "On"
-* Enter the "General" information
-  * Username : "my-user"
-  * Email : "my-user@test.com"
-  * Firstname : "my"
-  * Lastname : "user"
-* Click the "Create" button
-* Click the "Credentials" tab
-  * Click the "Set password" button
-  * Entered the "Password and "Password confirmation" is "test"
-  * Disabled the "Temporary" is Off
-  * Click "Save" button
-  * Click the "Save password"
+In this flow, we need to create a new user to authenticate the server.
+
+* Click "Users" in the left sidebar menu.
+* Click the "Create new user" button.
+* Enable the "Email Verified" option.
+* Enter the following "General" information:
+  * Username: "api-admin"
+  * Email: "my-user@test.com"
+  * First Name: "my"
+  * Last Name: "user"
+* Click the "Create" button.
+* Click the "Credentials" tab.
+  * Click the "Set password" button.
+  * Enter "test" for both the "Password" and "Password Confirmation" fields.
+  * Set "Temporary" to Off.
+  * Click the "Save" button.
+  * Click the "Save password" button.
 
 Note: if we are not set the email, first name and last name, while get token, we will get error "Account is not fully set up [invalid_grant]
 
